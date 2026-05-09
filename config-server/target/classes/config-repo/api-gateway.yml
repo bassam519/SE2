@@ -1,0 +1,70 @@
+# API Gateway Config
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=0
+
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/users/**, /admin/users/**
+          filters:
+            - StripPrefix=0
+            - AuthenticationFilter
+
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/products/**, /categories/**, /admin/products/**, /admin/categories/**
+          filters:
+            - StripPrefix=0
+            - AuthenticationFilter
+
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/cart/**, /orders/**, /admin/orders/**
+          filters:
+            - StripPrefix=0
+            - AuthenticationFilter
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/payments/**, /admin/payments/**
+          filters:
+            - StripPrefix=0
+            - AuthenticationFilter
+
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/notifications/**
+          filters:
+            - StripPrefix=0
+            - AuthenticationFilter
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-service:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: ecommerce-super-secret-jwt-key-must-be-at-least-256-bits-long-for-security

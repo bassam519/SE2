@@ -1,0 +1,4 @@
+context com.ecommerce.payment.entity.Payment
+inv PositiveAmount: self.amount > 0
+inv ValidMethod: self.method != null
+inv ValidUserId: self.userId != null
