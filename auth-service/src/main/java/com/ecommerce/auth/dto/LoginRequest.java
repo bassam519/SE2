@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
+// json to object request
 public class LoginRequest {
 
     @NotBlank(message = "Email is required")

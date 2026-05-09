@@ -47,10 +47,15 @@ public class ProductService {
     public ProductResponse createProduct(ProductRequest req) {
         Category cat = categoryRepository.findById(req.getCategoryId())
                 .orElseThrow(() -> new RuntimeException("Category not found"));
+        String imgUrl = req.getImageUrl();
+        if (imgUrl == null || imgUrl.trim().isEmpty()) {
+            imgUrl = "https://picsum.photos/seed/" + java.util.UUID.randomUUID().toString() + "/400/400";
+        }
+
         Product p = Product.builder()
                 .name(req.getName()).description(req.getDescription())
                 .price(req.getPrice()).stock(req.getStock())
-                .category(cat).imageUrl(req.getImageUrl()).build();
+                .category(cat).imageUrl(imgUrl).build();
         log.info("AUDIT: Admin created product '{}'", req.getName());
         return toResponse(productRepository.save(p));
     }

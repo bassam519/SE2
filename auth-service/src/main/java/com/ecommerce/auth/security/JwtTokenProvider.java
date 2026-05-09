@@ -18,19 +18,24 @@ import java.util.UUID;
 @Slf4j
 public class JwtTokenProvider {
 
+    // secret key
     @Value("${jwt.secret}")
     private String jwtSecret;
 
+    // access token time
     @Value("${jwt.expiration}")
     private long jwtExpiration;
 
+    // refresh token time
     @Value("${jwt.refresh-expiration}")
     private long refreshExpiration;
 
+    // sign key to avoid change in token
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
+    // create access token (JWT)
     public String generateAccessToken(Long userId, String email, String role) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("role", role);
@@ -42,9 +47,10 @@ public class JwtTokenProvider {
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + jwtExpiration))
                 .signWith(getSigningKey())
-                .compact();
+                .compact(); // to string token
     }
 
+    // generate refresh random unique string token
     public String generateRefreshToken() {
         return UUID.randomUUID().toString();
     }
@@ -57,6 +63,7 @@ public class JwtTokenProvider {
                 .getPayload();
     }
 
+    // get user id from token
     public Long extractUserId(String token) {
         return Long.parseLong(extractAllClaims(token).getSubject());
     }

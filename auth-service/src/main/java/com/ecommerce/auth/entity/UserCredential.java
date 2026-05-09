@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "user_credentials")
-@Data
+@Data // automatic setters , getters
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

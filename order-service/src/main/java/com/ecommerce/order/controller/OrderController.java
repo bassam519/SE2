@@ -62,13 +62,13 @@ public class OrderController {
     }
 
     @GetMapping("/admin/orders")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('EMPLOYEE')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<List<OrderResponse>>> getAllOrders() {
         return ResponseEntity.ok(ApiResponse.success("All orders", orderService.getAllOrders()));
     }
 
     @PutMapping("/admin/orders/{id}/status")
-    @PreAuthorize("hasRole('ADMIN') or hasRole('EMPLOYEE')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<OrderResponse>> updateStatus(@PathVariable Long id,
                                                                     @RequestBody Map<String, String> body) {
         return ResponseEntity.ok(ApiResponse.success("Status updated",

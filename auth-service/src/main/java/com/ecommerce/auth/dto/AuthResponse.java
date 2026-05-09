@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
+// returned shape after auth
 public class AuthResponse {
     private String accessToken;
     private String refreshToken;
